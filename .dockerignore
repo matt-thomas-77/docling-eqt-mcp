@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+.git
+.venv
+.vscode
+tests
+examples
+docs
+local_cache
+.env
+dist
+build
+egg-info
