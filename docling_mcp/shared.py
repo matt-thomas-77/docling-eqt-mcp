@@ -7,8 +7,10 @@ from docling_core.types.doc.document import (
     NodeItem,
 )
 
-# Create a single shared FastMCP instance
-mcp = FastMCP("docling")
+# Create a single shared FastMCP instance.
+# Use a non-localhost default host to avoid FastMCP's implicit localhost-only
+# DNS rebinding config, which can block container ingress hostnames.
+mcp = FastMCP("docling", host="0.0.0.0")
 
 # Define your shared cache here if it's used by multiple tools
 local_document_cache: dict[str, DoclingDocument] = {}
